@@ -1,8 +1,8 @@
-# claude-skills
+# DaniSkills
 
-Mis skills de Claude Code (estrategia de producto), **genéricas y reusables** en
-cualquier proyecto. Esta es la **copia fuente real**; `~/.claude/skills/<nombre>` son
-symlinks que apuntan acá, así Claude Code las lee igual y yo edito en un solo lugar
+Mis skills de Claude Code, **genéricas y reusables** en cualquier proyecto. Esta es la
+**copia fuente real** (`~/workspace-projects/DaniSkills`); `~/.claude/skills/<nombre>`
+son symlinks que apuntan acá, así Claude Code las lee igual y yo edito en un solo lugar
 versionado.
 
 ## Familia "growth" (proceso de producto, no técnico)
@@ -24,11 +24,17 @@ market-radar → entender repo+data → retention-strategy → opportunity-scan
 El proceso NO toca GitHub ni hace análisis técnico — eso lo corres tú después con
 gstack (`/office-hours` o `/grill-me` → `/plan-eng-review`).
 
+## Otras skills
+
+| Skill | Qué hace |
+|---|---|
+| `mvp-agent` | Framework de diseño para agentes LLM: decide qué lógica va en el prompt vs. en el código |
+
 ## Setup en una compu nueva
 
 ```bash
-git clone <este-repo> ~/claude-skills
-for s in ~/claude-skills/*/; do
+git clone https://github.com/DanielIribarren/DaniSkills.git ~/workspace-projects/DaniSkills
+for s in ~/workspace-projects/DaniSkills/*/; do
   name=$(basename "$s")
   [ -f "$s/SKILL.md" ] && ln -sfn "$s" "$HOME/.claude/skills/$name"
 done
