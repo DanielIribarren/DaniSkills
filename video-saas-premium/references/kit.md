@@ -77,4 +77,3 @@ CSS helpers: `.mk-aurora .mk-dotgrid .mk-grain .mk-glass .mk-elev .mk-3d .mk-gra
 | `MKP.freeze(sels, t, until)` | Grayscale + dim group/canvas (don't target elements that already use `blurOf` filters). |
 | `MKP.storm(t0, t1, g0, k)` | Accelerating deterministic event times (message storms, coins). |
 | `MKP.drift`, `MKP.press`, `MKP.blurOf(el)` | Slow ambient move · press bounce · the per-element blur filter id. |
-
