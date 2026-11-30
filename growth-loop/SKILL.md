@@ -11,7 +11,8 @@ handoff** — that comes later, by the user, with gstack skills. The sub-skills 
 also be run alone.
 
 ```
-market-radar → understand repo+data → retention-strategy → opportunity-scan
+market-radar → understand repo+data → retention-strategy
+   → opportunity-scan (user story per feature; you approve each one-by-one)
    → prioritize (you approve the list + order) → docs/growth/PLAN.md
 ```
 
@@ -62,8 +63,12 @@ headline before continuing.
    Each mechanic in **Descripción / Pros / Contras** (user impact). This comes
    *before* feature definition: retention is the lens, not an afterthought.
 4. **Definir funcionalidades** — `opportunity-scan` → `opportunities.md`. Turns the
-   retention strategy + market + repo/data into concrete features, each in
-   **Descripción / Pros / Contras**.
+   retention strategy + market + repo/data into concrete features. **Interactive and
+   one feature at a time:** for each, it writes a **detailed user story** (Como… quiero…
+   para…) plus acceptance criteria, explained in plain **child-simple language** (“en
+   simple, como a un niño”), and **asks you to approve / adjust / discard it before
+   moving to the next**. Only approved features land in `opportunities.md`. This is
+   where the end result and impact of each feature get pinned down.
 5. **Prioridades + tu aprobación** — `prioritize-roadmap`. Orders features by value
    given the constitution, market, current repo and data — **then presents the list
    and the order and asks you to approve or adjust before writing anything.**

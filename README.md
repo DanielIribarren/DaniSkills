@@ -19,7 +19,7 @@ Colección de skills de Daniel para producto, implementación, validación y vid
 | [implement-swarm](implement-swarm/SKILL.md) | Ejecutar tickets por olas con verificadores independientes | Runtime Claude con Workflow y AskUserQuestion; ver limitaciones |
 | [fix-with-second-opinion](fix-with-second-opinion/SKILL.md) | Corregir un bug con revisión independiente | Revisor nativo o CLI; gstack/codex opcional |
 | [validar-con-evidencia](validar-con-evidencia/SKILL.md) | Probar comportamiento, capturas y CI de la revisión correcta | Suite del proyecto; Matt/tdd si se escriben pruebas |
-| [explain](explain/SKILL.md) | Explicar código y arquitectura en lenguaje sencillo | Lectura del código o plan |
+| [explain](explain/SKILL.md) | Explicar código y arquitectura con analogías y mini-glosario; walkthrough de la Fase 5 de implement-swarm | Lectura del código o plan; incluida en este repo |
 | [video-saas-premium](video-saas-premium/README.md) | Crear un video de lanzamiento SaaS | HyperFrames, Node, Python, ffmpeg; audio opcional |
 
 ## Cómo se combinan
@@ -44,6 +44,35 @@ gstack complementa el flujo con revisión de producto, arquitectura, diseño y Q
 - [Inventario local: 303 nombres, procedencia y decisiones de incorporación](docs/INVENTARIO-LOCAL.md).
 - [Procedencia y cambios de portabilidad](docs/PROCEDENCIA.md).
 - [Buenas prácticas para añadir o actualizar skills](CONTRIBUTING.md).
+
+## Familia "implementación" (el puente planificación → código)
+
+Este flujo requiere el runtime Claude compatible descrito en el catálogo. Cierra el hueco entre planificar y construir. Las skills de Matt Pocock y gstack cubren
+ambos extremos pero nada orquesta el medio: la sesión de implementación con workers en
+paralelo y el relevo entre sesiones.
+
+```
+/grill-with-docs o /wayfinder → /to-prd → /to-issues
+   → /handoff-implement          (cierra la sesión de planificación)
+   → /implement-swarm            (sesión nueva: olas de workers en paralelo)
+   → /handoff-implement          (auto, al 25% de ventana restante) → repite
+   → Fase 5 delega a /explain    (arquitectura construida, en lenguaje simple)
+```
+
+| Skill | Qué hace |
+|---|---|
+| `handoff-implement` | Handoff específico de implementación. Estado del viaje, nunca el plan — el spec sigue siendo el destino. Escribe `.scratch/handoffs/NNN-slug.md` con frontmatter machine-readable. Model-invocable para que `implement-swarm` lo dispare solo |
+| `implement-swarm` | Capataz. Olas de workers paralelos en worktrees sobre el frontier de tickets, verificación independiente por evidencia, muestreo de control, y walkthrough final de arquitectura |
+
+**Principios que heredan.** De Matt Pocock: el spec es el destino y los tickets el viaje;
+la zona tonta arriba de 100K tokens; el paralelismo se gana arriba con aristas de bloqueo;
+`the rate of feedback is your speed limit`. De Garry Tan (gstack): `AI models recommend,
+users decide`; `no completion claims without fresh verification evidence`; `confidence is
+not evidence`; `without a process, ten agents is ten sources of chaos`; degradar visible,
+nunca en silencio.
+
+**Las dos Leyes de Hierro.** Ningún ticket es `DONE` sin evidencia fresca producida por un
+agente que no escribió ese código. Y sin loops de feedback en el repo, no hay fan-out.
 
 ## Instalar sin sobrescribir instalaciones existentes
 
