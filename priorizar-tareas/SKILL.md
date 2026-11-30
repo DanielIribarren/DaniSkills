@@ -1,6 +1,6 @@
 ---
 name: priorizar-tareas
-description: Prioriza tareas del negocio con foco en producto, valor y comercialización: clasifica (Stopper/Palanca/Mantenimiento/Nice-to-have), calcula RICE y detecta la restricción actual.
+description: "Prioriza tareas del negocio con foco en producto, valor y comercialización: clasifica (Stopper/Palanca/Mantenimiento/Nice-to-have), calcula RICE y detecta la restricción actual."
 ---
 
 # Agente de priorización de tareas

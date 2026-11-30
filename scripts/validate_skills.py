@@ -16,8 +16,11 @@ for skill in skills:
         errors.append(f'{skill.relative_to(ROOT)}: missing frontmatter')
         continue
     for field in ('name', 'description'):
-        if not re.search(rf'^{field}:\s*\S', frontmatter[1], re.M):
+        value = re.search(rf'^{field}: *([^\n]+)', frontmatter[1], re.M)
+        if not value or not value[1].strip():
             errors.append(f'{skill.relative_to(ROOT)}: missing {field}')
+        elif not value[1].lstrip().startswith(('"', "'", '|', '>')) and re.search(r':(?:\s|$)', value[1]):
+            errors.append(f'{skill.relative_to(ROOT)}: quote {field} containing colon followed by whitespace')
     name = re.search(r'^name:\s*(.+)$', frontmatter[1], re.M)
     if name and name[1].strip() != skill.parent.name:
         errors.append(f'{skill.relative_to(ROOT)}: name differs from directory')
