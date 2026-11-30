@@ -30,6 +30,14 @@ gstack (`/office-hours` o `/grill-me` → `/plan-eng-review`).
 |---|---|
 | `mvp-agent` | Framework de diseño para agentes LLM: decide qué lógica va en el prompt vs. en el código |
 
+## Videos de producto
+
+| Skill | Qué hace |
+|---|---|
+| [`video-saas-premium`](video-saas-premium/README.md) | Videos de lanzamiento SaaS con HyperFrames, GSAP, Three.js y audio opcional de ElevenLabs; compatible con Claude Code y Codex |
+
+Incluye scripts, kit visual, referencias y plantilla. Obra original de Rayyan Montoya, distribuida con su licencia MIT.
+
 ## Setup en una compu nueva
 
 ```bash
