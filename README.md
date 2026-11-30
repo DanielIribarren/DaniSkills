@@ -1,46 +1,83 @@
 # DaniSkills
 
-Mis skills de Claude Code, **genéricas y reusables** en cualquier proyecto. Esta es la
-**copia fuente real** (`~/workspace-projects/DaniSkills`); `~/.claude/skills/<nombre>`
-son symlinks que apuntan acá, así Claude Code las lee igual y yo edito en un solo lugar
-versionado.
+Colección de skills de Daniel para producto, implementación, validación y videos, usada junto a [Matt Pocock Skills](https://github.com/mattpocock/skills) y [gstack](https://github.com/garrytan/gstack). Las colecciones externas se instalan desde sus fuentes; este repositorio guarda las recetas locales y sus recursos portables.
 
-## Familia "growth" (proceso de producto, no técnico)
+## Catálogo
 
+| Skill | Cuándo usarla | Dependencias / compatibilidad |
+|---|---|---|
+| [growth-loop](growth-loop/SKILL.md) | Orquestar descubrimiento y planificación de producto | Familia growth local |
+| [market-radar](market-radar/SKILL.md) | Investigar mercado y competencia | Búsqueda web |
+| [retention-strategy](retention-strategy/SKILL.md) | Diseñar estrategias de retención | Investigación y datos del producto |
+| [opportunity-scan](opportunity-scan/SKILL.md) | Convertir evidencia en oportunidades | Contexto de producto y repositorio |
+| [prioritize-roadmap](prioritize-roadmap/SKILL.md) | Ordenar oportunidades y escribir el plan | Salidas del ciclo growth |
+| [retention-lens](retention-lens/SKILL.md) | Revisar una pantalla o feature | Contexto del flujo |
+| [priorizar-tareas](priorizar-tareas/SKILL.md) | Priorizar el trabajo diario con restricción, RICE y retro | Tabla o hoja propia; esquema sin datos personales |
+| [mvp-agent](mvp-agent/SKILL.md) | Diseñar agentes y separar prompt de código | Lectura y diseño |
+| [fabrica-software](fabrica-software/SKILL.md) | Coordinar reporte → PRD → issues → código → evidencia | Matt Skills + validar-con-evidencia; Codex/Claude con herramientas disponibles |
+| [handoff-implement](handoff-implement/SKILL.md) | Transferir el estado de una implementación entre sesiones | Git, spec y tracker del proyecto |
+| [implement-swarm](implement-swarm/SKILL.md) | Ejecutar tickets por olas con verificadores independientes | Runtime Claude con Workflow y AskUserQuestion; ver limitaciones |
+| [fix-with-second-opinion](fix-with-second-opinion/SKILL.md) | Corregir un bug con revisión independiente | Revisor nativo o CLI; gstack/codex opcional |
+| [validar-con-evidencia](validar-con-evidencia/SKILL.md) | Probar comportamiento, capturas y CI de la revisión correcta | Suite del proyecto; Matt/tdd si se escriben pruebas |
+| [explain](explain/SKILL.md) | Explicar código y arquitectura en lenguaje sencillo | Lectura del código o plan |
+| [video-saas-premium](video-saas-premium/README.md) | Crear un video de lanzamiento SaaS | HyperFrames, Node, Python, ffmpeg; audio opcional |
+
+## Cómo se combinan
+
+```text
+Producto: growth-loop → market-radar → retention-strategy
+          → opportunity-scan → prioritize-roadmap → docs/growth/PLAN.md
+
+Ingeniería: Matt/grilling → Matt/to-prd → Matt/to-issues
+            → fabrica-software (Matt/implement + Matt/tdd + Matt/code-review)
+            → validar-con-evidencia → explain
+
+Sesiones largas: handoff-implement → implement-swarm (runtime Claude compatible)
+                → handoff-implement → siguiente sesión
+
+Cambios puntuales: fix-with-second-opinion → validar-con-evidencia
 ```
-market-radar → entender repo+data → retention-strategy → opportunity-scan
-   → prioritize-roadmap (apruebas lista+orden) → docs/growth/PLAN.md
-```
 
-| Skill | Qué hace |
-|---|---|
-| `growth-loop` | Orquesta el ciclo completo; bootstrap; termina en `PLAN.md` tras tu aprobación |
-| `market-radar` | Mercado, competidores, gaps, moat |
-| `retention-strategy` | Mina mecánicas de líderes (Duolingo/Whoop) + research → las adapta (Pros/Contras). Catálogo en `PATTERNS.md` |
-| `opportunity-scan` | Convierte estrategia+mercado+repo+data en funcionalidades (Pros/Contras) |
-| `prioritize-roadmap` | Ordena por valor, te pide aprobar, escribe el doc |
-| `retention-lens` | Evalúa una pantalla/feature por psicología (Hook/Fogg/habit loop) |
+gstack complementa el flujo con revisión de producto, arquitectura, diseño y QA. Elegir un orquestador por trabajo: no encadenar `fabrica-software`, `implement-swarm` y `autoplan` como tres autoridades sobre los mismos tickets. Merge, publicación y deploy dependen de la autorización del usuario y las reglas del proyecto.
 
-El proceso NO toca GitHub ni hace análisis técnico — eso lo corres tú después con
-gstack (`/office-hours` o `/grill-me` → `/plan-eng-review`).
+- [Dependencias, instalación externa y diferencias entre agentes](docs/DEPENDENCIAS.md).
+- [Inventario local: 303 nombres, procedencia y decisiones de incorporación](docs/INVENTARIO-LOCAL.md).
+- [Procedencia y cambios de portabilidad](docs/PROCEDENCIA.md).
+- [Buenas prácticas para añadir o actualizar skills](CONTRIBUTING.md).
 
-## Otras skills
+## Instalar sin sobrescribir instalaciones existentes
 
-| Skill | Qué hace |
-|---|---|
-| `mvp-agent` | Framework de diseño para agentes LLM: decide qué lógica va en el prompt vs. en el código |
+Clona una sola vez:
 
-## Setup en una compu nueva
-
-```bash
+```sh
 git clone https://github.com/DanielIribarren/DaniSkills.git ~/workspace-projects/DaniSkills
-for s in ~/workspace-projects/DaniSkills/*/; do
-  name=$(basename "$s")
-  [ -f "$s/SKILL.md" ] && ln -sfn "$s" "$HOME/.claude/skills/$name"
-done
 ```
 
-## Editar
+Instala **una skill elegida** con sus recursos (ejemplo para Codex):
 
-Edita los `SKILL.md` acá (o vía el symlink, es el mismo archivo). `git commit` para
-versionar. Claude Code toma los cambios al reiniciar la sesión.
+```sh
+skill_name=priorizar-tareas
+skill_source="$HOME/workspace-projects/DaniSkills/$skill_name"
+skill_target="$HOME/.codex/skills/$skill_name"
+mkdir -p "$HOME/.codex/skills"
+if [ -e "$skill_target" ] || [ -L "$skill_target" ]; then
+  echo "Ya existe: $skill_target. Compara antes de actualizar."
+else
+  cp -R "$skill_source" "$skill_target"
+fi
+```
+
+Para Claude, cambia `.codex/skills` por `.claude/skills`. Para un agente que descubra `.agents/skills`, usa ese destino. Copiar toda la carpeta conserva referencias y plantillas; copiar solo `SKILL.md` no basta. Reinicia o recarga el catálogo del agente y verifica que aparezca. La instalación no instala dependencias, hooks, conectores ni autoriza servicios externos.
+
+Las copias no se actualizan solas. Para editar desde una única fuente se puede usar un symlink al checkout estable, después de comparar y preservar la instalación anterior. Nunca apuntarlo a un worktree temporal ni reemplazar un destino existente automáticamente.
+
+## Verificar el repositorio
+
+Requiere Python 3.9 o posterior.
+
+```sh
+python3 scripts/validate_skills.py
+git diff --check
+```
+
+La validación comprueba estructura, recursos enlazados, sintaxis Python y ausencia de rutas personales. No ejecuta los flujos, APIs de pago ni un render de video. `implement-swarm` conserva requisitos propios de Claude; no se presenta como compatible con Codex sin adaptación.
